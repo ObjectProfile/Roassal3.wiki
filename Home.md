@@ -23,7 +23,7 @@ elements @ (RTLabeled new color: Color blue).
 v
 ```
 Which displays:
-![](screenshots/exampleBoxes.png)
+![](https://github.com/ObjectProfile/Roassal3/blob/master/screenshots/exampleBoxes.png)
 
 Using Roassal3, you need to do:
 ```Smalltalk
