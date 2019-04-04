@@ -22,3 +22,34 @@ RTGridLayout new gapSize: 10; on: elements.
 elements @ (RTLabeled new color: Color blue).
 v
 ```
+Which displays:
+![](screenshots/exampleBoxes.png)
+
+Using Roassal3, you need to do:
+```Smalltalk
+"Example in Roassal3"
+v := RSView new.
+boxShape := RSShapeBuilder box 
+	color: Color gray trans; 
+	size: #yourself.
+
+boxAndLabelShape := RSShapeBuilder composite 
+	interactionDo: #draggable;
+	interactionDo: #popup;
+	shapes: [ :aNumber |
+		| group | 
+		group := TSGroup new.
+		group add: (RSShapeBuilder label color: Color blue; elementOn: aNumber).
+		group add: (boxShape elementOn: aNumber).
+		RSVerticalLineLayout new gapSize: 0; center; on: group.
+		group
+	].
+
+elements := boxAndLabelShape elementsOn: (30 to: 80 by: 10).
+
+v addAll: elements.
+RSGridLayout on: elements.
+
+v @ RSControlsView.
+v open
+```
