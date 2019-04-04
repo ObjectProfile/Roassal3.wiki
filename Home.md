@@ -3,7 +3,7 @@ Welcome to the Roassal3 wiki!
 # Differences between Roassal2 and Roassal3
 
 Here are the list of features of Roassal3:
-- Roassal3 supports elements nesting. This is an important aspect when composing 
+- Roassal3 supports elements nesting. This is an important aspect when composing visualizations
 - Roassal3 supports keyboard shortcuts zoom in/out. You can use `@ RSControlsView` on an `RSView`. 
 - Roassal3 is independent from any rendering engine. Roassal3 and Trachel3 (shipped with Roassal3) build a model on which a visitor is run. That visitor has the responsibility to render the visualization.
 - Roassal3 will work for Athens and Sparta
