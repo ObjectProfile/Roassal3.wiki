@@ -23,6 +23,7 @@ elements @ (RTLabeled new color: Color blue).
 v
 ```
 Which displays:
+
 ![](https://github.com/ObjectProfile/Roassal3/blob/master/screenshots/exampleBoxes.png)
 
 Using Roassal3, you need to do:
@@ -53,3 +54,4 @@ RSGridLayout on: elements.
 v @ RSControlsView.
 v open
 ```
+At that current state, Roassal3 is more verbose. However, it is significantly more expressive. In particular composite shapes are properly handled
