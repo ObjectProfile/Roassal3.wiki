@@ -7,6 +7,7 @@ Here are the list of features of Roassal3:
 - Roassal3 supports keyboard shortcuts zoom in/out. You can use `@ RSControlsView` on an `RSView`. 
 - Roassal3 is independent from any rendering engine. Roassal3 and Trachel3 (shipped with Roassal3) build a model on which a visitor is run. That visitor has the responsibility to render the visualization.
 - Roassal3 will work for Athens and Sparta
+- Roassal3 has a robust animation engine. Animations are smooth, really smooth.
 
 Technical considerations:
 - Roassal3 is very small and quick to install.
