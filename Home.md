@@ -1,5 +1,22 @@
 Welcome to the Roassal3 wiki!
 
+# Packages to be proposed for inclusion in Pharo 8
+
+- Core 
+- Shapes
+- Animation
+- Tests
+- Inspector: To make Roassal usable in GTInspector
+- Interactions: 
+- Legend: useful to have a legend
+- Layout: will be cut in two packages: essential and extra
+- Menu: add a set of menu entries. Maybe this package could be optional 
+- Spec: Bridge between Roassal3 and Spec (we support both Spec 1 and Spec 2)
+
+Optional loadable packages
+- Colors: a set of colors
+- Pie: pie chart
+____
 # Differences between Roassal2 and Roassal3
 
 Here are the list of features of Roassal3:
