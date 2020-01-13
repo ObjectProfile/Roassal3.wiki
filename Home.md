@@ -1,5 +1,7 @@
 Welcome to the Roassal3 wiki!
 
+# THIS WIKI PAGE NEEDS TO BE COMPLETELY REDONE. IT CONTAINS OBSOLETE INFORMATION
+
 # Packages to be proposed for inclusion in Pharo 8
 
 - Core 
