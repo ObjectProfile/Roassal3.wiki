@@ -1,1 +1,11 @@
-1. describe scales in roassal
+Scales
+
+linear scale
+
+sqrt scale
+
+pow 
+
+ordinal
+
+Coloring
