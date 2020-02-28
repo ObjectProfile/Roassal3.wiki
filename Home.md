@@ -22,6 +22,4 @@ Metacello new
 ```
 Then run this example `RSAnimationExamples new example04BoxWindmill` that will produce the next image
 
-
-
-
+![image](https://user-images.githubusercontent.com/10532890/75562980-46214a80-5a28-11ea-8639-a8553a5350c2.png)
