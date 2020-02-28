@@ -1,1 +1,9 @@
-describe the animations
+Animations
+
+Transition Animation
+
+Sequential animation
+
+Paralel animation
+
+Events
