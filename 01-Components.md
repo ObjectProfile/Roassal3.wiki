@@ -17,6 +17,26 @@ A [RSCanvas](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/
 
 Drawing a canvas and its shapes dependes on the backend library, for Pharo depends on Athens-Cairo.
 
+```Smalltalk
+canvas := RSCanvas new.
+canvas add: (RSEllipse new 
+	color: Color red;
+	size: 10;
+	position: 0@0;
+	yourself).
+canvas add: (RSBox new
+	color: Color blue;
+	size: 100;
+	position: 200@100;
+	yourself).
+canvas
+```
+<img src="https://user-images.githubusercontent.com/10532890/75908316-a8af8780-5e28-11ea-82c4-b40a54979495.png" width=300>
+
+The previous example shows:
+* the canvas origin is in the center of the window for non fixed shapes, the red ellipse in this case is in the canvas origin.
+* the blue box defines a size (width and height) of 100 pixels, and a position of 200@100.
+
 ## Shapes
 
 Is a visual entity such as lines, boxes, text, and more. Shapes can have a fill paint, or a border. A paint is used by Cairo graphics and it can be, a Color, or a Gradient, or an Image. And a border is represented by[RSBorder](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3-Shapes/RSBorder.class.st), a border describes the line style, the paint, and the width of the border line of each shape.
@@ -33,12 +53,22 @@ box encompassingRectangle.
 "(50.0@50.0) corner: (150.0@150.0)"
 ```
 
+Shapes can have a reference to one model, and object whose graphical representation is the shape.
+
+Also in order to create lines or edges between nodes, there is a class RSEdgeBuilder, this class interact with the shapes models
+
 ## Attributes
 
 RSCanvas and RSShapes are subclasses of [RSAttributableObject](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSAttributableObject.class.st), this means that the canvas and the shapes has a dictionary of attributes, where you can put extra data for your visualization.
 
 ```Smalltalk
 canvas attributeAt: #foo put: 'bar'
+shape attributeAt: #foo put: 0.
+shapes includesKey: #foo.
+"0"
+shapes removeKey: #foo.
+shape attributeAt: #foo
+"nil"
 ```
 
 ## Container
@@ -102,6 +132,38 @@ In the previous example the announcer is only created when we use the method `wh
 The example register the events for the canvas, and triggers the event with `canvas open`, because the event will be executed when open creates the instance of RSMorph, this opening process will change the extent of the canvas and RSMorph will send the message `announce:` to the canvas.
 
 ## Layouts
+
+Roassal offers a numerous different layouts and supports the composition of layouts, a layout is the visualization representation along a two-dimensional plan of shapes, typically edges and nodes.
+
+```Smalltalk
+canvas := RSCanvas new.
+shapes := (1 to: 30) collect: [ :number| 
+	RSEllipse new size: 12; 
+	model:number ;
+	color: Color blue ].
+canvas addAll: shapes.
+
+RSEdgeBuilder line 
+	canvas: canvas;
+	connectFrom: [ :number | number //2 ].
+
+shapes do: [ :shape| 
+	shape translateTo: (250 atRandom @ 250 atRandom) ].
+canvas zoomToFit.
+canvas 
+```
+<img src="https://user-images.githubusercontent.com/10532890/75907979-0e4f4400-5e28-11ea-82f7-148823c3782f.png" width=300>
+
+The script builds some nodes and edges that link these nodes, each node is translated to a random location, the moves the camera to fit to the visualization with `zoomToFit`. Applying a `RSTreeLayout` highlights the structure from the connection between the elements.
+
+```Smalltalk
+...
+RSTreeLayout on: shapes.
+canvas zoomToFit.
+canvas 
+```
+
+<img src="https://user-images.githubusercontent.com/10532890/75909038-0abcbc80-5e2a-11ea-8d59-830b7609186d.png" width=300>
 
 ## Animations
 
