@@ -167,4 +167,30 @@ canvas
 
 ## Animations
 
+An animation is a interface for animating changes in the canvas. Instead of applying changes instantaneously, animations smoothly interpolate the shapes from its current state to the desired target state over a given duration.
+
+To apply an animation, add a new animation to the canvas and then make the desired changes. For example:
+
+```Smalltalk
+canvas := RSCanvas new.
+canvas newAnimation
+	from: Color white;
+	to: Color black;
+	onStepDo: [ :color | canvas color: color ].
+canvas 
+```
+
+<img src= "https://user-images.githubusercontent.com/10532890/76117465-a9801f00-5fca-11ea-8b52-e12f29928211.png" width = 600 />
+
+In the previous example roassal defines a new animation for the canvas background color. This animation starts in color white, after 2 seconds(the default time) the canvas color is black.
+
+[RSAnimation](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSAnimation.class.st) is an abstract class for animations. 
+
+Roassal offers 3 types of animations, in the packages `Roassal3-Animations`:
+* [RSTransitionAnimation](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3-Animation/RSTransitionAnimation.class.st) for animations from one value to another.
+* [RSSequentialAnimation](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3-Animation/RSSequentialAnimation.class.st) this animation collects animations and execute them in sequence.
+* [RSParallelAnimation](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3-Animation/RSParallelAnimation.class.st) this animation collects animations and execute them in parallel.
+
+There is a wiki page that talks in more detail about animations.
+
 
