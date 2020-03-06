@@ -7,3 +7,5 @@ Sequential animation
 Paralel animation
 
 Events
+
+Easing
