@@ -8,7 +8,7 @@ Roassal has evolved and may continue to evolve in future iterations.
  
 # Overview
 
-This is the third version of Roassal. This visualization engine is currently working with the project [Athens](http://smalltalkhub.com/#!/~Pharo/Athens) and [Cairo](https://www.cairographics.org/), but in the future, you can select another back-ends like [Bloc ](https://github.com/pharo-graphics/Bloc).
+This is the third version of Roassal. This visualization engine is currently working with the project [Athens](http://smalltalkhub.com/#!/~Pharo/Athens) and [Cairo](https://www.cairographics.org/), but in the future, you can select another back-ends like [Bloc ](https://github.com/pharo-graphics/Bloc) in a future.
 
 # Installation 
 
