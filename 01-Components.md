@@ -12,8 +12,8 @@ A [RSCanvas](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/
 * Canvas has collections of shapes in different levels and groups([RSGroup](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSGroup.class.st)).
 * Shapes, the origin of this shapes is in the center of the morph, the camera affects this group.
 * Fixed shapes, a second layer that renders after the first group of shapes, the camera does not affect this group, and the origin is in the top left corner of the visual area.
-* Also a canvas has animations [RSAnimation](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSAnimation.class.st). These animations are executed by the canvas each time the canvas is updated.
-* Canvas has a reference to the created morph, in order to access it and put it on other morphs for pharo.
+* Also a canvas has animations, these animations are executed by the canvas each time the canvas is updated.
+* Canvas has a reference to the created morph, in order to access it and put it on other morphs for Pharo.
 
 Drawing a canvas and its shapes dependes on the backend library, for Pharo depends on Athens-Cairo.
 
@@ -39,7 +39,7 @@ The previous example shows:
 
 ## Shapes
 
-Is a visual entity such as lines, boxes, text, and more. Shapes can have a fill paint, or a border. A paint is used by Cairo graphics and it can be, a Color, or a Gradient, or an Image. And a border is represented by[RSBorder](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3-Shapes/RSBorder.class.st), a border describes the line style, the paint, and the width of the border line of each shape.
+Is a visual entity such as lines, boxes, text, and more. Shapes can have a fill paint, or a border. A paint is used by Cairo graphics and it can be, a Color, or a Gradient, or an Image. And a border is represented by [RSBorder](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3-Shapes/RSBorder.class.st), a border describes the line style, the paint, and the width of the border line of each shape.
 
 There are two groups of shapes bounding shapes and line shapes, the position of a shape in Roassal is the center of the shape.
 
@@ -57,23 +57,24 @@ Shapes can have a reference to one model, and object whose graphical representat
 
 Also in order to create lines or edges between nodes, there is a class RSEdgeBuilder, this class interact with the shapes models
 
-## Attributes
+## Properties
 
-RSCanvas and RSShapes are subclasses of [RSAttributableObject](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSAttributableObject.class.st), this means that the canvas and the shapes has a dictionary of attributes, where you can put extra data for your visualization.
+RSCanvas and RSShapes are subclasses of [RSPropertableObject ](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSPropertableObject.class.st), this means that the canvas and the shapes has a dictionary of attributes, where you can put extra data for your visualization.
 
 ```Smalltalk
-canvas attributeAt: #foo put: 'bar'
-shape attributeAt: #foo put: 0.
-shapes includesKey: #foo.
+canvas propertyAt: #foo put: 'bar'
+shape propertyAt: #foo put: 0.
+shape includesKey: #foo.
 "0"
-shapes removeKey: #foo.
-shape attributeAt: #foo
+shape removeKey: #foo.
+shape propertyAt: #foo
 "nil"
 ```
 
 ## Container
 
-There are 2 types of shape containers in roassal, RSCanvas and RSComposite, for that reason Roassal has a trait [TCointainer](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/TContainer.trait.st), containers in roassal has shapes and separate the shapes in nodes(bounding shapes) and edges(line shapes).
+There are 2 types of shape containers in Roassal, RSCanvas and RSComposite, for that reason Roassal has a trait [TCointainer](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/TContainer.trait.st). Containers in Roassal have their shapes separated in nodes(subclasses of RSBoundingShape) and edges(line shapes, subclasses 
+ of RSAbstractLine).
 
 Also containers respond to the method `add:` and `addAll:`
 
@@ -95,7 +96,7 @@ canvas edges size.
 
 ## RSGroup
 
-The class[RSGroup](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSGroup.class.st) is an ordered collection to contain shapes. Groups are used to uniformly manipulate a set of shapes.
+The class [RSGroup](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSGroup.class.st) is an OrderedCollection of shapes. Groups are used to uniformly manipulate a set of shapes.
 
 Groups are not composite shapes but can perform some methods of composite shapes.
 
@@ -167,7 +168,7 @@ canvas
 
 ## Animations
 
-An animation is a interface for animating changes in the canvas. Instead of applying changes instantaneously, animations smoothly interpolate the shapes from its current state to the desired target state over a given duration.
+An animation is an interface for animating changes in the canvas. Instead of applying changes instantaneously, animations smoothly interpolate the shapes from its current state to the desired target state over a given duration.
 
 To apply an animation, add a new animation to the canvas and then make the desired changes. For example:
 
@@ -180,11 +181,11 @@ canvas newAnimation
 canvas 
 ```
 
-<img src= "https://user-images.githubusercontent.com/10532890/76117465-a9801f00-5fca-11ea-8b52-e12f29928211.png" width = 600 />
+<img src= "https://user-images.githubusercontent.com/10532890/80547404-1a6a0480-8986-11ea-8a36-a6cb7950b80d.gif" width = 300 />
 
-In the previous example roassal defines a new animation for the canvas background color. This animation starts in color white, after 2 seconds(the default time) the canvas color is black.
+In the previous example the code defines a new animation for the canvas background color. This animation starts in color white, after 2 seconds(the default time) the canvas color is black.
 
-[RSAnimation](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSAnimation.class.st) is an abstract class for animations. 
+[RSAbstractAnimation](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3-Animation/RSAbstractAnimation.class.st) is an abstract class for animations, it has common methods that describes the behavior of each animation in Roassal. 
 
 Roassal offers 3 types of animations, in the packages `Roassal3-Animations`:
 * [RSTransitionAnimation](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3-Animation/RSTransitionAnimation.class.st) for animations from one value to another.
