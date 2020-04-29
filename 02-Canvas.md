@@ -73,16 +73,140 @@ RSCanvas has 2 big groups `shapes` and `fixedShapes` first canvas draws the grou
 
 ### Shapes
 
+This is a generic list of shapes, the first shape in this collection is the first one to be draw in the canvas.
+The camera of the canvas applies its transformation to this collection of shapes, moving the origin to the middle of the canvas.
+
+```Smalltalk
+canvas := RSCanvas new.
+canvas addShape: (RSLabel new text: 'Foo').
+canvas addShape: (RSLine new 
+	startPoint: -100@0;
+	endPoint: 100@0 ).
+"this box will be hide the label"
+canvas addShape: (RSBox new size: 50).
+
+canvas shapes size.
+"3"
+canvas.
+```
 
 ### Fixed shapes
 
+This collection of shapes are not affected by the canvas camera, that means that their positions are on the corner of the canvas. `Fixed shapes` are drawn `after Shapes`. Use method `isFixed:true` to add a shape to the fixed group. 
 
-## nodes
+```Smalltalk
+canvas := RSCanvas new.
+canvas addShape: (RSBox new 
+	size: 50;
+	position: 50 asPoint).
 
-## edges
+canvas addShape: (RSBox new
+	isFixed: true;
+	size: 50;
+	color: Color red;
+	position: 50 asPoint). 
+canvas addShape: (RSLine new
+	isFixed: true;
+	startPoint: 50 asPoint;
+	endPoint: 100 asPoint). 
+"This will change the camera scale
+and will modify the size of the first box"
+canvas camera scale: 0.2.
+canvas.
+```
+<img src="https://user-images.githubusercontent.com/10532890/80548654-69656900-8989-11ea-8657-0b061e620fe8.png" width="300">
 
+### Nodes
+
+You can access to this group with the method `add:` with an instance of `RSBoundingShape` or with or `addAll:` and a collection of instances of `RSBoundingShape`.
+
+A valid node can be a RSBitmap, RSBox, RSEllipse, RSComposite, RSLabel, RSPolygon, RSPieSlice or RSSSVGPath
+
+```Smalltalk
+canvas := RSCanvas new.
+
+canvas add: RSBox new.
+canvas addAll: ((1 to: 20) collect: [ :i | 
+	RSBox new
+		size: i;
+		color: Color black;
+		position: i* 10 asPoint] ).
+"this changes the position and extent for the first box"
+canvas nodes first
+	fromRectangle: canvas encompassingRectangle.
+canvas zoomToFit.
+canvas.
+```
+
+<img src="https://user-images.githubusercontent.com/10532890/80549443-43d95f00-898b-11ea-8db0-d85defa41019.png" width="300">
+### Edges
+
+Like before Roassal uses this collection to know each instance of `RSAbstractLine` added to the canvas with the method `add:` or `addAll:`.
+
+A valid edge can be RSBezier, RSPolyline, RSLine, RSSVGPathLine
+
+```Smalltalk
+canvas := RSCanvas new.
+
+canvas addAll: ( (1 to: 20 by: 2)  collect: [ :i|
+	RSLine new
+		startPoint: 0@ i;
+		endPoint: 100@ i;
+		yourself ]  ).
+canvas edges size.
+"10"
+canvas zoomToFit.
+canvas.
+```
+<img src="https://user-images.githubusercontent.com/10532890/80549885-615af880-898c-11ea-953f-265ddbfce45e.png" width="300">
+
+Creating edges can be complicated, then you should take a look to the `RSEdgeBuilder`.
+
+## Canvas Events
+
+The canvas as their shapes react to certain events, like the extent changed, or when the camera change position or scale.
+
+RSExtentChangedEvent is called each time that the canvas morph changes its extent.
+RSScaleChangedEvent is called when the camera scale changes its value.
+RSPositionChangedEvent is called each time that the camera position is changed.
+
+```Smalltalk
+canvas := RSCanvas new.
+label := RSLabel new.
+canvas add: label.
+canvas 
+	when: RSExtentChangedEvent 
+	do: [ :evt | 
+		label text: 'Extent: ', evt newExtent asString.
+		canvas zoomToFit; signalUpdate. ];
+	when: RSScaleChangedEvent
+	do: [ :evt | 
+		label text: label text, ' Scale: ', evt newScale asString].
+canvas 
+```
 
 ## RSMorph
 
-## canvas events
+At this phase Roassal3 only runs on pharo, in order to communicate with the pharo ecosystem, RSCanvas defines a `morph` an instance of RSMorph, the visual component for Pharo, this morph sends the events the drawing cycle to the RSAthensRenderer. Usually the user creates inderectly this morph when he opens the canvas or when he uses the inspector.
+
+```Smalltalk
+canvas := RSCanvas new.
+
+canvas addAll: ( (1 to: 20 by: 2)  collect: [ :i|
+	RSLine new
+		startPoint: 0@ i;
+		endPoint: 100@ i;
+		yourself ]  ).
+canvas edges size.
+"10"
+canvas zoomToFit.
+morph := canvas createMorph.
+root := Morph new.
+root addMorph: morph.
+morph extent: 300@300.
+root color: Color black.
+(root openInWindowLabeled: '2020') position: 100 asPoint.
+```
+
+In this example we can use Morphic to create a simple user interface. You can use `SpRoassalPresenter` and Spec2 from Pharo to build complex user interfaces. Use `Sp1RoassalPresenter` in Pharo7 for spec1.
 
