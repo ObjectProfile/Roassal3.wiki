@@ -73,7 +73,7 @@ shape propertyAt: #foo
 
 ## Container
 
-There are 2 types of shape containers in Roassal, RSCanvas and RSComposite, for that reason Roassal has a trait [TCointainer](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/TContainer.trait.st). Containers in Roassal have their shapes separated in nodes(subclasses of RSBoundingShape) and edges(line shapes, subclasses 
+There are 2 types of shape containers in Roassal, RSCanvas and RSComposite, for that reason Roassal has a trait [RSTContainer](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSTContainer.trait.st). Containers in Roassal have their shapes separated in nodes(subclasses of RSBoundingShape) and edges(line shapes, subclasses 
  of RSAbstractLine).
 
 Also containers respond to the method `add:` and `addAll:`
