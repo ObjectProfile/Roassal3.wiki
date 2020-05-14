@@ -68,6 +68,54 @@ With an instance of RSCornerRadius you can modify the size of each corner.
 Check examples of RSCornerRadius for more combinations.
 
 ## Ellipse
+
+An ellipse is closely related to a circle. The difference is that an ellipse has an x and a y radius that differs from each other, while a circle has equal x and y radius. In order to modify the x and y radius, users need to use `extent:`. Additionally ellipses has a method `radius:` a shortcut to create a circle.
+
+```Smalltalk
+canvas := RSCanvas new.
+canvas add: (RSEllipse new
+	position: -100@ -80;
+	extent: 200@100;
+	color: Color yellow;
+	border: (RSBorder new 
+		color: Color purple;
+		width: 2)).
+canvas 
+```
+<img src="https://user-images.githubusercontent.com/10532890/81994749-8a2eef00-9616-11ea-9068-88598628783b.png" width=300 />
+
+```Smalltalk
+canvas := RSCanvas new.
+canvas add: (RSEllipse new
+	position: 0@100;
+	extent: 440@60;
+	color: 'purple').
+canvas add: (RSEllipse new
+	position: 0@ 70;
+	extent: 380@40;
+	color: 'red').
+canvas add: (RSEllipse new
+	position: 0@45;
+	extent: 340@30;
+	color: 'yellow').
+canvas 
+```
+<img src="https://user-images.githubusercontent.com/10532890/81995293-ea726080-9617-11ea-84e2-9b95ef40ebd6.png" width=300 />
+
+```Smalltalk
+canvas := RSCanvas new.
+canvas add: (RSEllipse new
+	position:40@50;
+	extent: 440@60;
+	color: 'yellow').
+canvas add: (RSEllipse new
+	position: 20@ 50;
+	extent: 380@40;
+	color: 'white').
+canvas 
+```
+<img src="https://user-images.githubusercontent.com/10532890/81995419-50f77e80-9618-11ea-9a9c-d1fad0f31c2f.png" width=300 />
+
 ## Polygon
 ## Bitmap
 ## PieSlice
