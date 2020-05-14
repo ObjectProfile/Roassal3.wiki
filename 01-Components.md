@@ -59,7 +59,7 @@ Also in order to create lines or edges between nodes, there is a class RSEdgeBui
 
 ## Properties
 
-RSCanvas and RSShapes are subclasses of [RSPropertableObject ](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSPropertableObject.class.st), this means that the canvas and the shapes has a dictionary of attributes, where you can put extra data for your visualization.
+RSCanvas and RSShapes are subclasses of [RSObjectWithProperty](https://github.com/ObjectProfile/Roassal3/blob/master/src/Roassal3/RSObjectWithProperty.class.st), this means that the canvas and the shapes has a dictionary of attributes, where you can put extra data for your visualization.
 
 ```Smalltalk
 canvas propertyAt: #foo put: 'bar'
