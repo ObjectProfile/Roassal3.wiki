@@ -65,6 +65,8 @@ With an instance of RSCornerRadius you can modify the size of each corner.
 ```
 <img src="https://user-images.githubusercontent.com/10532890/81025108-8abfcc80-8e43-11ea-88ea-6f80a9fb31b1.png" width="300">
 
+Check examples of RSCornerRadius for more combinations.
+
 ## Ellipse
 ## Polygon
 ## Bitmap
