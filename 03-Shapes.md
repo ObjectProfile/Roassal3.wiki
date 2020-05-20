@@ -117,6 +117,43 @@ canvas
 <img src="https://user-images.githubusercontent.com/10532890/81995419-50f77e80-9618-11ea-9a9c-d1fad0f31c2f.png" width=300 />
 
 ## Polygon
+
+The RSPolygon shape is used to create a graphic that contains at least three sides. Polygons are made of straight lines, and the shape is "closed" (all the lines connect up). Shapes in Rossal by default uses the fill rule evenodd.
+
+```Smalltalk
+c := RSCanvas new.
+points := { 100@10. 40@198. 190@78. 10@78. 160@198 }.
+p := RSPolygon new
+	points: points;
+	yourself.
+c add: p.
+p position.
+"(100.0@104.0)"
+p extent.
+"(180.0@188.0)"
+p points.
+"{(0.0@ -94.0). (-60.0@94.0). (90.0@ -26.0). (-90.0@ -26.0). (60.0@94.0)}"
+c
+```
+<img src="https://user-images.githubusercontent.com/10532890/82508129-1dae6700-9ad2-11ea-8d76-6c7b25d24f42.png" width=300 />
+
+The position and the extent of this shape is modified by the method `points:`. Also polygon does not reference the variable `points`, instead of that it copies a transformed points.
+
+```Smalltalk
+c := RSCanvas new.
+p := RSPolygon new
+	points: { 100@10. 40@198. 190@78. 10@78. 160@198 };
+	cornerRadii: 10;
+	yourself.
+c add: p.
+c showEncompassingRectangles.
+p position: 0@0.
+c
+```
+<img src="https://user-images.githubusercontent.com/10532890/82508608-95c95c80-9ad3-11ea-82bf-b82e231406d8.png" width=300 />
+
+Additional you can use `cornerRadii:` in RSPolygon and RSPolyline. `cornerRadii:` is similar to `cornerRadius:` but `cornerRadius:` is a RSBox's method.
+
 ## Bitmap
 ## PieSlice
 ## Label
