@@ -155,6 +155,69 @@ c
 Additional you can use `cornerRadii:` in RSPolygon and RSPolyline. `cornerRadii:` is similar to `cornerRadius:` but `cornerRadius:` is a RSBox's method.
 
 ## Bitmap
+
+RSBitmap allows smalltalk users interact with instances of `Form`. This roassal shape is similar to RSBox.
+
+```Smalltalk
+canvas := RSCanvas new.
+bitmap := RSBitmap new
+	form: PolymorphSystemSettings pharoLogoForm;
+	yourself.
+bitmap border: (RSBorder new 
+	width: 2;
+	color: Color red;
+	yourself).
+canvas add: bitmap.
+
+"canvas showEncompassingRectangles."
+canvas
+```
+<img src="https://user-images.githubusercontent.com/10532890/83198140-a2216b00-a10c-11ea-9ad0-c0ba58795c4d.png" width=300 />
+
+With Pharo-Zinc you can download images from web. Wtih ImageReadWriter you can create instances of Form. 
+
+```Smalltalk
+members := { 
+	'Stan' -> 'http://tny.im/lVl'.
+	'Dad' -> 'http://tny.im/lVm'.
+	'Mom' -> 'http://tny.im/lVn'.
+	'Grandpa' -> 'http://tny.im/lVo'
+ }.
+
+canvas := RSCanvas new.
+members do: [ :association |
+	| client image |
+	(client := ZnEasy client)
+		url: association value;
+		accept: ZnMimeType imagePng;
+		signalProgress: true;
+		get.
+	image := ImageReadWriter formFromStream: client entity readStream.
+	canvas add: (RSBitmap new 
+		model: association key;
+		popup;
+		draggable;
+		form: image;
+		yourself).
+	 ].
+RSEdgeBuilder orthoVertical
+	withVerticalAttachPoint;
+	canvas: canvas;
+	width: 2;
+	useAssociations: { 
+		'Stan' -> 'Dad'.
+		'Stan' -> 'Mom'.
+		'Dad' -> 'Grandpa'
+	}.
+RSTreeLayout on: canvas nodes.
+canvas @ RSCanvasController.
+canvas
+```
+
+<img src="https://user-images.githubusercontent.com/10532890/83199710-bfa40400-a10f-11ea-99be-8f1894a688f4.png" width=300 />
+
+The previous example uses RSTreeLayout and interactions like popup, this is possible to use, if you set the model of the bitmap shape.
+
 ## PieSlice
 ## Label
 ## SVG
