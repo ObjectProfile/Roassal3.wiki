@@ -216,9 +216,134 @@ canvas
 
 <img src="https://user-images.githubusercontent.com/10532890/83199710-bfa40400-a10f-11ea-99be-8f1894a688f4.png" width=300 />
 
-The previous example uses RSTreeLayout and interactions like popup, this is possible to use, if you set the model of the bitmap shape.
+The previous example uses RSTreeLayout and interactions like popup, if you set the model of the bitmap shape.
 
 ## PieSlice
+
+Pie slice is a special shape with alpha angle, beta angle, inner radius and external radius. the encompassing rectangle of this shape is 2 * external radius. By default value for these variables is zero. 
+
+Alpha and beta angles should be degrees. If external radius is 150 then the encompassing rectangle of this shape is `-150@ -150 corner: 150@150`.
+
+```Smalltalk
+canvas := RSCanvas new.
+slice := RSPieSlice new.
+slice 
+	innerRadius: 100;
+	externalRadius: 150;
+	alphaAngle: 15;
+	betaAngle: 180.
+canvas showEncompassingRectangles.
+canvas add: slice.
+canvas
+```
+
+<img src="https://user-images.githubusercontent.com/10532890/83569440-7d553b00-a4f2-11ea-8b11-9dcd22b966bd.png" width=300 />
+
+The angle direction in Roassal is anticlockwise, and the position of this shape is the center of its circle.
+where angle 0 is in the point `externalRadius@0` and angle 90 is in the point `externalRadius negated @ 0`
+
+<img src="https://user-images.githubusercontent.com/10532890/83571124-2d2ba800-a4f5-11ea-853e-8eb438b052aa.png" width=300 />
+
+There are 4 combinations to create a pie slice.
+
+```Smalltalk
+c := RSCanvas new.
+
+"slice"
+c add: (RSPieSlice new
+	color: Color green;
+	position: -100@100;
+	externalRadius: 100;
+	innerRadius: 20;
+	alphaAngle: 0;
+	betaAngle: 270;
+	yourself).
+
+"slice"
+c add: (RSPieSlice new
+	color: Color gray;
+	position: 100@ -100;
+	externalRadius: 100;
+	innerRadius: 0;
+	alphaAngle: 0;
+	betaAngle: 270;
+	yourself).
+
+"donut"
+c add: (RSPieSlice new
+	color: Color red;
+	position: 100@100;
+	externalRadius: 100;
+	innerRadius: 50;
+	alphaAngle: 0;
+	betaAngle: 360;
+	yourself).
+
+"circle"
+c add: (RSPieSlice new
+	color: Color blue;
+	position: -100@ -100;
+	externalRadius: 100;
+	innerRadius: 0;
+	alphaAngle: 0;
+	betaAngle: 360;
+	yourself).
+c
+```
+
+<img src="https://user-images.githubusercontent.com/10532890/83572151-05d5da80-a4f7-11ea-87b1-33d4191fc061.png" width=300 />
+
+RSPieSlice supports `cornerRadii:` to put nice corners to this shape. Use `arcRadiusAuto` to calculate this value based on external radius.
+
+```Smalltalk
+c := RSCanvas new.
+
+c add: (RSPieSlice new
+	noPaint;
+	withBorder;
+	externalRadius: 100;
+	cornerRadii: 10;
+	innerRadius: 20;
+	alphaAngle: 0;
+	betaAngle: 270;
+	yourself).
+c
+```
+
+<img src="https://user-images.githubusercontent.com/10532890/83572654-f30fd580-a4f7-11ea-9448-18edb733dcf6.png" width=300 />
+
+`segmentSpacing:` is another nice method to separate each pie slice, when you are creating a pie.
+
+```Smalltalk
+c := RSCanvas new.
+
+c add: (RSPieSlice new
+	color: Color red translucent;
+	withBorder;
+	externalRadius: 100;
+	cornerRadii: 10;
+	innerRadius: 50;
+	alphaAngle: 0;
+	betaAngle: 270;
+	segmentSpacing: 5;
+	yourself).
+	
+c add: (RSPieSlice new
+	color: Color blue translucent;
+	withBorder;
+	externalRadius: 100;
+	cornerRadii: 10;
+	innerRadius: 50;
+	alphaAngle: 270;
+	betaAngle: 360;
+	segmentSpacing: 5;
+	yourself).
+
+c
+```
+
+<img src="https://user-images.githubusercontent.com/10532890/83573008-a5479d00-a4f8-11ea-99be-1259e63b7b80.png" width=300 />
+
 ## Label
 ## SVG
 ## Composite
