@@ -345,6 +345,24 @@ c
 <img src="https://user-images.githubusercontent.com/10532890/83573008-a5479d00-a4f8-11ea-99be-1259e63b7b80.png" width=300 />
 
 ## Label
+
+you can use labels in roassal with RSLabel class. A roassal label, has its origin in the center, then it is similar to box shape, expect that it contains text in one line. RSLabel has a matrix transformation, then you can apply some transformations. Also RSLabel has `fontSize:` and `fontName:`. 
+
+```st
+canvas := RSCanvas new.
+label := RSLabel new.
+label text: 'SpringSummer vs FallWinter'.
+label color: Color blue.
+label rotateByDegrees: -45.
+canvas add: label.
+canvas
+```
+
+<img width="234" alt="image" src="https://user-images.githubusercontent.com/10532890/164272066-aa48ff9a-00f4-47b3-9b47-5d82b70e249e.png">
+
+Use `encompassingRectangle` or `textExtents`(RSTextExtents) to get bounding information about the text.
+
+
 ## SVG
 ## Composite
 ## Custom shapes
